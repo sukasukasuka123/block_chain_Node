@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package Node;
+option go_package = "./proto/Node;Node";
+
+import "google/protobuf/empty.proto";
+
+// 节点角色枚举
+enum Role {
+    ROOT = 0;
+    MANAGER = 1;
+    MEMBER = 2;
+    MEMBER_LITE = 3;
+}
+
+// 节点基础信息
+message NodeInfoInProto {
+    string addr = 1;
+    int32 port = 2;
+    string protocol = 3;
+    Role role = 4;
+    string node_hash = 5;
+    string version = 6;
+    string chain_affiliation = 7;
+    
+    string public_key = 8;
+    string signature = 9;
+    
+    int64 last_seen = 10;
+    bool is_alive = 11;
+    int64 block_height = 12;
+    bool syncing = 13;
+    int64 latency = 14;
+    int32 connection_count = 15;
+    
+    int64 stake = 16;
+    double reputation = 17;
+    double cpu_usage = 18;
+    double mem_usage = 19;
+}
+
+// 邻居节点信息
+message NeighborInProto {
+    string addr = 1;
+    int32 port = 2;
+    string hash = 3;
+    Role role = 4;
+}
+
+// 注册信息请求
+message RegisterInfoInProto {
+    int32 port = 1;
+    Role role = 2;
+}
+
+// 通用响应
+message StorageResponseInProto {
+    bool success = 1;
+    string message = 2;
+}
+
+// ===== 节点存储服务 =====
+service NodeStorageService {
+    // 保存节点信息
+    rpc SaveNode(NodeInfoInProto) returns (StorageResponseInProto);
+
+    // 查询指定节点信息
+    rpc GetNode(NodeInfoInProto) returns (NodeInfoInProto);
+
+    // 保存邻居节点信息
+    rpc SaveNeighbor(NeighborInProto) returns (StorageResponseInProto);
+
+    // 查询所有邻居节点
+    rpc GetNeighbors(NodeInfoInProto) returns (stream NeighborInProto);
+
+    // 节点注册信息
+    rpc RegisterNode(RegisterInfoInProto) returns (StorageResponseInProto);
+}

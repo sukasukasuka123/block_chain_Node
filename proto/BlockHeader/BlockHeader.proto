@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package BlockHeader;
+option go_package = "./proto/BlockHeader;BlockHeader";
+import "google/protobuf/empty.proto"; 
+
+// 通用区块头定义（用于传输层）
+message HeaderInProto {
+  string prev_hash = 1;   // 前一区块哈希
+  int32 version = 2;      // 版本号
+  string hash = 3;        // 当前区块哈希
+  string timestamp = 4;   // 时间戳（yyyy-MM-dd HH:mm:ss）
+  int32 nonce = 5;        // 随机数
+  string merkle = 6;      // 默克尔树根哈希
+}
+
+// 请求：保存区块头
+message HeaderRequestInProto {
+  HeaderInProto header = 1;
+}
+
+// 响应：通用存储结果
+message StorageResponseInProto {
+  bool success = 1;
+  string message = 2;
+}
+
+// 响应：查询最新区块头
+message GetHeaderResponseInProto {
+  HeaderInProto header = 1;
+}
+
+// 服务定义
+service HeaderStorageService {
+  // 保存区块头到数据库
+  rpc SaveHeader(HeaderRequestInProto) returns (StorageResponseInProto);
+
+  // 查询区块头
+  rpc GetHeader(google.protobuf.Empty) returns (GetHeaderResponseInProto);
+}

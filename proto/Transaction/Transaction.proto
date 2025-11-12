@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package Transaction;
+option go_package = "./proto/Transaction;Transaction";
+
+import "google/protobuf/empty.proto";
+
+// 交易数据结构
+message TransactionInProto {
+    string tx_hash = 1;      // 交易哈希值
+    string chain_name = 2;   // 交易所在链
+    string data_json = 3;    // 交易数据序列化成 JSON 字符串
+    int64 timestamp = 4;     // 交易时间戳
+}
+// 需要入参的block_hash，用于查询指定区块的交易
+message BlockHash {
+    string block_hash = 1;
+}
+// 交易hash方便通过交易hash查询交易
+message TransactionHash {
+    string tx_hash = 1;
+}
+// 通用响应
+message StorageResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// ===== 交易存储服务 =====
+service TransactionStorageService {
+    // 存储一笔交易
+    rpc SaveTransaction(TransactionInProto) returns (StorageResponse);
+
+    // 查询指定交易
+    rpc GetTransaction(TransactionHash) returns (TransactionInProto);
+
+    // 查询所有交易
+    rpc GetAllTransactions(BlockHash) returns (stream TransactionInProto);
+}

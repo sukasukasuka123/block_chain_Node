@@ -1,0 +1,19 @@
+{
+    "BlockStorage_MySQL": {
+        "host": "localhost",
+        "port": 3306,
+        "user": "root",
+        "password": "Hzr040622.",
+        "database": "blockstorage",
+        "charset": "utf8mb4",
+        "max_open_conns": 50,
+        "max_idle_conns": 10
+    },
+
+    "Transaction_MongoDB": {
+        "host": "localhost",
+        "port": 27017,
+        "database": "transaction",
+        "max_pool_size": 100
+    }
+}
